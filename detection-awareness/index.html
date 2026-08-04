@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evasion va detection awareness bo'yicha himoyaviy, Blue Team yo'nalishidagi o'zbekcha interaktiv darslik.">
+  <title>Detection Awareness | Blue Team darsligi</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Asosiy mazmunga o'tish</a>
+  <header class="site-header"><div class="bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span><span>Detection Awareness</span></a>
+    <button class="menu-button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">Menyu</button>
+    <nav class="nav" id="main-nav" aria-label="Darslik navigatsiyasi">
+      <a href="./" aria-current="page">Boshlanish</a><a href="platformalar.html">Himoya platformalari</a><a href="telemetriya.html">Telemetry va SIEM</a><a href="triage.html">Triage va o'rganish</a>
+    </nav>
+    <button class="theme-button" data-theme-toggle aria-label="Qorong'i rejimni yoqish">☾ Rejim</button>
+  </div></header>
+  <main id="content">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BLUE TEAM UCHUN BOSHLANG'ICH DARSLIK</p>
+        <h1>Himoyani <em>ko'rish</em>, tushunish va yaxshilash</h1>
+        <p class="lead">Bu darslik tizimdagi xavfsizlik signallarini himoyachi ko'zi bilan tushuntiradi. Maqsad: foydali dalilni topish, detektor sifatini oshirish va hodisaga tartibli javob berish.</p>
+        <div class="actions"><a class="button" href="platformalar.html">1-bobni boshlash →</a><a class="button secondary" href="#xavfsiz-chegara">Darslik chegarasi</a></div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 460 320" role="img" aria-label="Endpoint, tarmoq va SIEM orasidagi himoya signallari diagrammasi">
+        <rect x="25" y="68" width="115" height="142" rx="16" fill="var(--surface-alt)"/><rect x="47" y="93" width="70" height="46" rx="7" fill="var(--brand)"/><path d="M83 139v18m-25 0h50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><text x="50" y="189" fill="currentColor" font-size="14" font-weight="700">Endpoint</text>
+        <path d="M146 126h92" stroke="var(--teal)" stroke-width="5" stroke-dasharray="8 8"/><path d="m232 117 15 9-15 9" fill="none" stroke="var(--teal)" stroke-width="5"/><text x="166" y="112" fill="var(--teal)" font-size="13">signal</text>
+        <rect x="258" y="45" width="165" height="190" rx="18" fill="var(--surface-alt)"/><rect x="285" y="72" width="110" height="24" rx="6" fill="var(--brand)"/><rect x="285" y="111" width="78" height="15" rx="5" fill="var(--teal)"/><rect x="285" y="139" width="98" height="15" rx="5" fill="var(--amber)"/><rect x="285" y="167" width="66" height="15" rx="5" fill="var(--brand)"/><text x="299" y="215" fill="currentColor" font-size="16" font-weight="800">SIEM / Tahlil</text>
+        <path d="M342 250v36" stroke="var(--brand)" stroke-width="5" stroke-dasharray="7 7"/><path d="m333 278 9 13 9-13" fill="none" stroke="var(--brand)" stroke-width="5"/><text x="276" y="312" fill="currentColor" font-size="14" font-weight="700">Triage qarori</text>
+      </svg>
+    </section>
+    <div class="content">
+      <section class="section" id="xavfsiz-chegara">
+        <p class="eyebrow">XAVFSIZ VA MAS'ULIYATLI QAMROV</p><h2>Nimani o'rganamiz?</h2>
+        <div class="card-grid">
+          <article class="card"><span class="icon" aria-hidden="true">🛡</span><h3>Himoya ko'rinishi</h3><p>Antivirus va endpoint himoyasi nimani kuzatishi, qaysi holatda qo'shimcha kontekst kerak bo'lishi haqida nazariya.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">🔎</span><h3>Signal sifati</h3><p>Loglarni korelyatsiya qilish, false positive'ni kamaytirish va aniqroq detektor yaratish tamoyillari.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">🤝</span><h3>Jamoaviy javob</h3><p>Alert triage, eskalatsiya va incident response'ning xavfsiz, konseptual oqimi.</p></article>
+        </div>
+        <div class="callout"><strong>Muhim chegara:</strong> bu material evasion, bypass, stealth, OPSEC, hujum usullari, buyruqlar, payloadlar yoki ekspluatatsiyani o'rgatmaydi. Har bir mavzu faqat aniqlash va himoyani kuchaytirish tomonida bayon qilinadi.</div>
+      </section>
+      <section class="section alt">
+        <p class="eyebrow">NIMA UCHUN ANIQLASH MURAKKAB?</p><h2>Har signal har doim ham aniq javob emas</h2>
+        <p class="intro">Himoyachi ko'pincha ko'p turdagi legitim faoliyat orasidan kam uchraydigan va tekshiruvga arzigulik belgini ajratadi. Bu “katta aeroportdagi bitta noto'g'ri yuk yorlig'ini topish”ga o'xshaydi: bitta belgi yetmasligi mumkin, lekin bir nechta ishonchli belgi birga kelganda manzara ravshanlashadi.</p>
+        <div class="flow"><div class="flow-step">Ko'p telemetry</div><div class="flow-step">Kontekst yig'ish</div><div class="flow-step">Korelyatsiya</div><div class="flow-step">Triage</div><div class="flow-step">Himoya qarori</div></div>
+        <div class="metaphor"><span class="icon" aria-hidden="true">🧩</span><div><h3>“Pazl” metaforasi</h3><p>Bitta log satri pazlning bitta bo'lagi. Endpoint, identity, tarmoq va ilova signallari birlashtirilsa, tahlilchi xavfsizroq va asosliroq qaror qabul qiladi.</p></div></div>
+      </section>
+      <section class="section">
+        <p class="eyebrow">DARS YO'NALISHI</p><h2>Keyingi boblarda</h2>
+        <div class="card-grid">
+          <a class="card" href="platformalar.html"><span class="icon" aria-hidden="true">⚙</span><h3>1. AV, EDR, XDR va IDR</h3><p>Platformalar vazifasi, imkoniyati va chegaralarini solishtiring.</p></a>
+          <a class="card" href="telemetriya.html"><span class="icon" aria-hidden="true">📡</span><h3>2. Log manbalari va SIEM</h3><p>Telemetry, signal-to-noise va detection engineering asoslari.</p></a>
+          <a class="card" href="triage.html"><span class="icon" aria-hidden="true">🧭</span><h3>3. Triage va o'rganish</h3><p>Incident response oqimi va xavfsiz, bepul Blue Team amaliyoti.</p></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">Detection Awareness — himoyani tushunish uchun nazariy va Blue Team yo'nalishidagi darslik. <a href="../">Bosh sahifaga qaytish</a></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

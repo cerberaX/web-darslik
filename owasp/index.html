@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz-Latn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OWASP Top 10 2021 bo'yicha o'zbekcha interaktiv darslik." />
+    <title>OWASP Top 10 | Web Darslik</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#content">Asosiy mazmunga o'tish</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="OWASP Top 10 bosh sahifasi"><span class="brand-mark">O</span> OWASP <strong>10</strong></a>
+      <nav aria-label="Asosiy navigatsiya"><a href="#chapters">Boblar</a><a href="#how">Qanday o'rganiladi?</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Rang mavzusini o'zgartirish">☼ <span>Yorug'</span></button>
+    </header>
+    <main id="content">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Boshlovchilar uchun xavfsizlik yo'li</span>
+          <h1>Web xavfsizligi — <em>hammaning</em> mas'uliyati.</h1>
+          <p>OWASP Top 10 — web ilovalardagi eng muhim xavfsizlik xatolarini tushunishga yordam beradigan xarita. Bu kurs ularni sodda, zararsiz va amaliy himoya nuqtai nazaridan tushuntiradi.</p>
+          <div class="hero-actions"><a class="button primary" href="a01-broken-access-control.html">1-bobdan boshlash <span aria-hidden="true">→</span></a><a class="button ghost" href="#chapters">Barcha boblar</a></div>
+        </div>
+        <svg class="hero-illustration" viewBox="0 0 480 360" role="img" aria-labelledby="hero-title">
+          <title id="hero-title">Qalqon bilan himoyalangan web ilova tasviri</title>
+          <defs><linearGradient id="shield" x1="0" x2="1"><stop stop-color="#7258f5"/><stop offset="1" stop-color="#27d8a6"/></linearGradient></defs>
+          <circle cx="240" cy="180" r="144" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="2"/><circle cx="240" cy="180" r="110" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="2"/>
+          <path d="M240 60l104 39v71c0 72-48 110-104 132-56-22-104-60-104-132V99z" fill="url(#shield)"/>
+          <path d="M192 178l32 31 67-73" fill="none" stroke="white" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="orbit"><circle cx="82" cy="172" r="21" fill="#ffbd59"/><path d="M75 172h14M82 165v14" stroke="#16172b" stroke-width="3"/><circle cx="397" cy="111" r="17" fill="#ff7e8d"/><path d="M389 111h16" stroke="#16172b" stroke-width="3"/><circle cx="373" cy="278" r="24" fill="#56c7ff"/><path d="M364 278h18M373 269v18" stroke="#16172b" stroke-width="3"/></g>
+        </svg>
+      </section>
+      <section class="progress-panel" aria-label="Kurs holati">
+        <div><span class="eyebrow">Sizning yo'lingiz</span><strong id="course-progress-label">0 / 10 bob tugallandi</strong></div>
+        <div class="progress-track"><span id="course-progress-bar"></span></div>
+        <button class="text-button" data-reset-progress type="button">Jarayonni tiklash</button>
+      </section>
+      <section id="chapters" class="chapters-section">
+        <div class="section-heading"><div><span class="eyebrow">10 muhim mavzu</span><h2>Xavfsizlik lug'atingizni kengaytiring</h2></div><p>Har bir kartani oching, o'qing va qisqa test bilan o'zingizni sinang.</p></div>
+        <div class="chapter-grid">
+          <a class="chapter-card a01" href="a01-broken-access-control.html"><span class="chapter-number">A01</span><h3>Broken Access Control</h3><p>Kim nimaga kira olishini to'g'ri boshqarish.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a02" href="a02-cryptographic-failures.html"><span class="chapter-number">A02</span><h3>Cryptographic Failures</h3><p>Qimmatli ma'lumotni ehtiyot qilish.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a03" href="a03-injection.html"><span class="chapter-number">A03</span><h3>Injection</h3><p>Tizimga aniq va xavfsiz buyruq berish.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a04" href="a04-insecure-design.html"><span class="chapter-number">A04</span><h3>Insecure Design</h3><p>Xavfsizlikni chizmadan boshlash.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a05" href="a05-security-misconfiguration.html"><span class="chapter-number">A05</span><h3>Security Misconfiguration</h3><p>Sozlamalarni eshik qulfi deb biling.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a06" href="a06-vulnerable-components.html"><span class="chapter-number">A06</span><h3>Vulnerable Components</h3><p>Eskirgan qismlar xavf tug'diradi.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a07" href="a07-authentication-failures.html"><span class="chapter-number">A07</span><h3>Authentication Failures</h3><p>To'g'ri odamni ishonchli tanish.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a08" href="a08-integrity-failures.html"><span class="chapter-number">A08</span><h3>Software &amp; Data Integrity</h3><p>Ishonch zanjirini asrash.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a09" href="a09-logging-monitoring.html"><span class="chapter-number">A09</span><h3>Logging &amp; Monitoring</h3><p>Ogohlantiruvchi chiroqlarni yoqish.</p><span>Bobni ochish →</span></a>
+          <a class="chapter-card a10" href="a10-ssrf.html"><span class="chapter-number">A10</span><h3>SSRF</h3><p>Server nomidan so'rovlarni cheklash.</p><span>Bobni ochish →</span></a>
+        </div>
+      </section>
+      <section id="how" class="how-section">
+        <span class="eyebrow">O'rganish usuli</span><h2>Ko'ring. Tushuning. Himoya qiling.</h2>
+        <div class="steps"><article><b>01</b><h3>Sodda til</h3><p>Har bir xavf kundalik hayotdagi tanish misol bilan ochiladi.</p></article><article><b>02</b><h3>Xavfsiz fikrlash</h3><p>Biz buzishni emas, xavfsiz arxitektura va himoyani o'rganamiz.</p></article><article><b>03</b><h3>Bilimni mustahkamlash</h3><p>Har bob oxiridagi kichik test bilimni tekshiradi.</p></article></div>
+      </section>
+    </main>
+    <footer><a href="../">← Web Darslik bosh sahifasi</a><span>OWASP Top 10 2021 asosida, ta'lim maqsadida.</span></footer>
+  </body>
+</html>

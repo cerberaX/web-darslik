@@ -1,18 +1,220 @@
 <!doctype html>
-<html lang="uz-Latn">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="OWASP Top 10 (2021) bo'yicha o'zbekcha, xavfsiz va boshlang'ich darslik." />
-    <title>Web Darslik | OWASP Top 10</title>
-    <link rel="stylesheet" href="owasp/assets/styles.css" />
-  </head>
-  <body>
-    <main class="landing">
-      <span class="eyebrow">Web darslik</span>
-      <h1>Internetda xavfsiz fikrlashni o'rganing</h1>
-      <p>Yangi boshlovchilar uchun sodda interaktiv OWASP Top 10 (2021) darsligi tayyor.</p>
-      <a class="button primary" href="owasp/">OWASP darsligiga o'tish <span aria-hidden="true">→</span></a>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web texnologiyalarini sodda o'rganish uchun interaktiv o'zbekcha darslik.">
+  <title>Web yo'li | Interaktiv darslik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Asosiy mazmunga o'tish</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Dars navigatsiyasi">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <div><strong>Web yo'li</strong><small>0 dan tushunamiz</small></div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-label"><span>O'zlashtirish</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+      <nav id="lessonNav">
+        <a href="#boshlanish" class="active">1. Internet safari</a>
+        <a href="#url">2. URL va DNS</a>
+        <a href="#http">3. HTTP va HTTPS</a>
+        <a href="#arxitektura">4. Web oshxonasi</a>
+        <a href="#api">5. API va ma'lumot</a>
+        <a href="#xavfsizlik">6. Xavfsiz kalitlar</a>
+        <a href="#boglanish">7. Hammasi birga</a>
+        <a href="#test">8. Mini test</a>
+      </nav>
+      <p class="sidebar-tip">Har bo'limni ko'rib chiqing — progress avtomatik yangilanadi.</p>
+    </aside>
+
+    <main id="content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="lessonNav">Menyu</button>
+        <span class="lesson-label">Interaktiv web-darslik</span>
+        <button class="theme-button" id="themeButton" aria-label="Qorong'i rejimni yoqish">☾ <span>Mavzu</span></button>
+      </header>
+
+      <section class="hero" id="boshlanish">
+        <div>
+          <p class="eyebrow">WEB QANDAY ISHLAYDI?</p>
+          <h1>Internetdagi bir sahifaning <em>sayohati</em></h1>
+          <p class="lead">Web — sizning brauzeringiz, uzoqdagi server va ularning aniq kelishuvi. Bu darsda uni restoran hamda jo'natma misolida sodda tushunamiz.</p>
+          <a href="#url" class="primary-button">Darsni boshlash <span aria-hidden="true">↓</span></a>
+        </div>
+        <svg class="hero-art" viewBox="0 0 420 280" role="img" aria-label="Brauzerdan serverga ma'lumot yo'li diagrammasi">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#6558f5"/><stop offset="1" stop-color="#24bfa3"/></linearGradient></defs>
+          <rect x="20" y="75" width="105" height="80" rx="14" fill="var(--diagram-card)"/>
+          <rect x="35" y="91" width="75" height="47" rx="6" fill="url(#g)"/>
+          <path d="M72 138v20m-26 0h52" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M142 113h110" stroke="url(#g)" stroke-width="5" stroke-dasharray="8 8"/>
+          <path d="m246 104 16 9-16 9" fill="none" stroke="#24bfa3" stroke-width="5"/>
+          <path d="M264 158H156" stroke="#ff9f43" stroke-width="5" stroke-dasharray="8 8"/>
+          <path d="m162 149-16 9 16 9" fill="none" stroke="#ff9f43" stroke-width="5"/>
+          <rect x="275" y="40" width="116" height="177" rx="16" fill="var(--diagram-card)"/>
+          <rect x="300" y="61" width="65" height="15" rx="7" fill="#6558f5"/>
+          <rect x="300" y="91" width="65" height="15" rx="7" fill="#24bfa3"/>
+          <rect x="300" y="121" width="65" height="15" rx="7" fill="#ff9f43"/>
+          <path d="M318 160h30v33h-30zM324 154h18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <text x="43" y="206" fill="currentColor" font-size="16" font-weight="700">Brauzer</text>
+          <text x="294" y="242" fill="currentColor" font-size="16" font-weight="700">Server</text>
+          <text x="168" y="94" fill="#24bfa3" font-size="13">so'rov</text>
+          <text x="178" y="181" fill="#ff9f43" font-size="13">javob</text>
+        </svg>
+      </section>
+
+      <section class="lesson-section" id="url">
+        <div class="section-heading"><p class="eyebrow">01 — MANZILNI TOPISH</p><h2>Brauzer, URL va DNS</h2></div>
+        <div class="two-column">
+          <div>
+            <p><strong>Brauzer</strong> — Chrome, Firefox yoki Safari kabi dastur. U web sahifani sizga ko'rsatadi. Siz manzil satriga URL yozasiz.</p>
+            <div class="url-card"><span class="lock">⌕</span><code>https://kitob.uz/darslar/html?til=uz</code></div>
+            <div class="term-grid">
+              <div><b>https</b><span>aloqa qoidasi</span></div>
+              <div><b>kitob.uz</b><span>domen nomi</span></div>
+              <div><b>/darslar/html</b><span>kerakli bo'lim</span></div>
+            </div>
+          </div>
+          <div class="metaphor">
+            <span class="icon" aria-hidden="true">📬</span>
+            <h3>DNS — manzil kitobi</h3>
+            <p>URL xuddi “Kitob do'koni” nomi kabi esda qoladi. Lekin kompyuter raqamli manzil (IP) bilan ishlaydi. DNS telefon kitobidek domen nomini IP manzilga tarjima qiladi.</p>
+            <p class="mini-flow"><b>kitob.uz</b><span>→</span><b>DNS</b><span>→</span><b>192.0.2.10</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section alt" id="http">
+        <div class="section-heading"><p class="eyebrow">02 — XABAR ALMASHISH</p><h2>HTTP: buyurtma va javob</h2></div>
+        <p class="intro">HTTP — brauzer va server gaplashadigan til. Restoranda ofitsiant buyurtmangizni oshxonaga olib borib, tayyor taomni qaytargani kabi ishlaydi.</p>
+        <div class="request-response">
+          <article class="message request"><div class="message-top"><span>1</span><b>Request / so'rov</b><small>Brauzer → server</small></div><pre>GET /menu HTTP/1.1
+Host: restoran.uz</pre><p>“Menga menyuni yuboring” degan so'rov.</p></article>
+          <div class="exchange-arrow" aria-hidden="true">⇄</div>
+          <article class="message response"><div class="message-top"><span>2</span><b>Response / javob</b><small>Server → brauzer</small></div><pre>HTTP/1.1 200 OK
+Content-Type: text/html</pre><p>“Mana menyu, hammasi joyida” degan javob.</p></article>
+        </div>
+        <div class="tabs" data-tabs>
+          <div role="tablist" aria-label="HTTP javob holatlari">
+            <button role="tab" aria-selected="true" aria-controls="tab-ok" id="ok-tab">200 — Topildi</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-missing" id="missing-tab">404 — Topilmadi</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-error" id="error-tab">500 — Xato</button>
+          </div>
+          <div role="tabpanel" id="tab-ok" aria-labelledby="ok-tab"><b>200 OK:</b> restoran so'ralgan taomni muvaffaqiyatli berdi.</div>
+          <div role="tabpanel" id="tab-missing" aria-labelledby="missing-tab" hidden><b>404 Not Found:</b> menyuda bunday taom yoki manzil yo'q.</div>
+          <div role="tabpanel" id="tab-error" aria-labelledby="error-tab" hidden><b>500 Server Error:</b> oshxonadagi ichki muammo sabab buyurtma tayyorlanmadi.</div>
+        </div>
+        <div class="https-banner"><span aria-hidden="true">🔒</span><div><h3>HTTPS — muhrlangan konvert</h3><p>HTTPS HTTPning xavfsiz turi. Yo'ldagi ma'lumot shifrlanadi: begona odam o'qiy olmaydi va o'zgartirish qiyinlashadi. Manzil yonidagi qulf belgisi shu himoyani bildiradi.</p></div></div>
+      </section>
+
+      <section class="lesson-section" id="arxitektura">
+        <div class="section-heading"><p class="eyebrow">03 — OSHXONA ICHI</p><h2>Frontend, backend va server</h2></div>
+        <div class="architecture">
+          <div class="arch-card frontend"><span class="arch-icon">🖥</span><h3>Frontend</h3><p>Foydalanuvchi ko'radigan qism: tugma, rang, matn, forma. HTML tuzilma, CSS ko'rinish, JavaScript harakat beradi.</p><small>Brauzerda ishlaydi</small></div>
+          <div class="arch-connector"><span>so'rov</span><b>→</b><span>javob</span></div>
+          <div class="arch-card backend"><span class="arch-icon">⚙</span><h3>Backend</h3><p>Ko'rinmaydigan qism: qoidalarni tekshiradi, hisoblaydi va ma'lumotni olib keladi. PHP shunday server dasturlash tilidir.</p><small>Serverda ishlaydi</small></div>
+          <div class="arch-connector database-link"><span>o'qiydi/yozadi</span><b>→</b></div>
+          <div class="arch-card database"><span class="arch-icon">▤</span><h3>Database</h3><p>Ma'lumot ombori: mahsulotlar, foydalanuvchilar, buyurtmalar. Backend undan keraklisini so'raydi.</p><small>Doimiy saqlanadi</small></div>
+        </div>
+        <div class="accordion" id="servers">
+          <button aria-expanded="false" aria-controls="serverDetails">Server, Nginx va Apache nimaga kerak? <span>+</span></button>
+          <div id="serverDetails" hidden><p><strong>Server</strong> — sayt fayllari va dasturi ishlaydigan doimiy kompyuter. <strong>Nginx</strong> va <strong>Apache</strong> — uning eshikdagi qabulchisi: brauzerdan HTTP so'rovni qabul qiladi, statik faylni beradi yoki PHP/backend dasturiga uzatadi. Restorandagi mezbon mehmonni to'g'ri stolga yo'naltirgani kabi.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section alt" id="api">
+        <div class="section-heading"><p class="eyebrow">04 — XIZMATLAR O'RTASIDA</p><h2>API va REST API</h2></div>
+        <p class="intro"><strong>API</strong> — dasturlar uchun belgilangan xizmat oynasi. Masalan, ob-havo ilovasi ob-havo serveridan API orqali ma'lumot oladi. Bu restorandagi menyu: unda nimani va qanday so'rash mumkinligi aniq yozilgan.</p>
+        <div class="api-layout">
+          <div class="api-methods">
+            <div><b class="get">GET</b><span>ma'lumotni olish</span><code>/mahsulotlar</code></div>
+            <div><b class="post">POST</b><span>yangi ma'lumot qo'shish</span><code>/buyurtmalar</code></div>
+            <div><b class="put">PUT</b><span>ma'lumotni yangilash</span><code>/profil/7</code></div>
+            <div><b class="delete">DELETE</b><span>ma'lumotni o'chirish</span><code>/savatcha/3</code></div>
+          </div>
+          <div class="api-note"><h3>REST API</h3><p>REST — API tuzish uslubi. U URL orqali resursni (masalan, <code>/mahsulotlar</code>) nomlaydi, HTTP metodlari orqali nima qilishni aytadi.</p><p>Javob ko'pincha dasturlar o'qiy oladigan JSON shaklida keladi.</p><pre>{
+  "nomi": "Non",
+  "narx": 4000
+}</pre></div>
+        </div>
+        <div class="simulator">
+          <div><p class="eyebrow">MINI SIMULYATOR</p><h3>Ma'lumot yo'lini kuzating</h3><p id="simDescription">Tayyor bo'lsangiz, “So'rov yuborish” tugmasini bosing.</p><button class="primary-button" id="simulateButton">So'rov yuborish</button></div>
+          <div class="sim-track" aria-live="polite">
+            <div class="sim-node browser-node">Brauzer</div><div class="sim-line"></div><div class="sim-node server-node">API server</div><div class="sim-line"></div><div class="sim-node db-node">Database</div>
+            <div class="packet" id="packet" aria-hidden="true">GET</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="xavfsizlik">
+        <div class="section-heading"><p class="eyebrow">05 — ISHONCHLI KIRISH</p><h2>Token, cookie va session</h2></div>
+        <p class="intro">Tizim “kim so'rayapti?” va “unga nima mumkin?” degan savollarga javob berishi kerak. Quyidagi vositalar shu uchun ishlatiladi.</p>
+        <div class="security-grid">
+          <article><span>🔑</span><h3>API key</h3><p>Ilovani tanituvchi kalit. U odatda serverdagi maxfiy sozlamada saqlanadi, frontend kodiga qo'yilmaydi.</p></article>
+          <article><span>🎫</span><h3>Bearer token</h3><p>Kimda token bo'lsa, vaqtincha kirish huquqini oladi. So'rovda <code>Authorization: Bearer ...</code> bilan yuboriladi.</p></article>
+          <article><span>🪪</span><h3>JWT</h3><p>Imzolangan token formati. Unda foydalanuvchi haqida qisqa da'volar bo'lishi mumkin; server imzoni tekshiradi.</p></article>
+          <article><span>🍪</span><h3>Cookie va session</h3><p>Cookie brauzerda kichik belgi saqlaydi. Session ma'lumoti ko'pincha serverda turadi; cookie esa uning kalitini olib yuradi.</p></article>
+        </div>
+        <div class="safety-list">
+          <h3>Mas'uliyatli himoya odatlari</h3>
+          <ul>
+            <li><b>HTTPS ishlating:</b> kirish ma'lumoti yo'lda shifrlanadi.</li>
+            <li><b>Cookie'ni qulflang:</b> <code>Secure</code>, <code>HttpOnly</code> va mos <code>SameSite</code> xususiyatlari uni ehtiyot qiladi.</li>
+            <li><b>Muddat belgilang:</b> token va session cheksiz yashamasin.</li>
+            <li><b>Minimal ruxsat bering:</b> har bir token faqat zarur amallarni bajarsin.</li>
+            <li><b>Server tekshiradi:</b> frontenddagi tugma yashirilsa ham, server ruxsatni qayta tekshiradi.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lesson-section alt" id="boglanish">
+        <div class="section-heading"><p class="eyebrow">06 — TO'LIQ MANZARA</p><h2>Web texnologiyalari bir zanjirda</h2></div>
+        <div class="journey">
+          <div class="journey-step"><b>1</b><h3>Siz URL yozasiz</h3><p>Brauzer DNSdan IP manzilni topadi.</p></div>
+          <div class="journey-step"><b>2</b><h3>HTTPS so'rov ketadi</h3><p>Nginx yoki Apache uni qabul qiladi.</p></div>
+          <div class="journey-step"><b>3</b><h3>Backend ishlaydi</h3><p>PHP/API qoidani va ruxsatni tekshiradi.</p></div>
+          <div class="journey-step"><b>4</b><h3>Database javob beradi</h3><p>Kerakli ma'lumot olinadi yoki saqlanadi.</p></div>
+          <div class="journey-step"><b>5</b><h3>Sahifa ko'rinadi</h3><p>Javob brauzerda frontendga aylanadi.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section quiz-section" id="test">
+        <div class="section-heading"><p class="eyebrow">07 — BILIMNI TEKSHIRING</p><h2>Mini test</h2><p class="intro">Har savolga bitta eng to'g'ri javobni tanlang.</p></div>
+        <form id="quiz">
+          <fieldset><legend>1. DNSning asosiy vazifasi nima?</legend>
+            <label><input type="radio" name="q1" value="a"> Web sahifani chizish</label>
+            <label><input type="radio" name="q1" value="b"> Domen nomini IP manzilga topib berish</label>
+            <label><input type="radio" name="q1" value="c"> Ma'lumotni database'ga yozish</label>
+          </fieldset>
+          <fieldset><legend>2. HTTP so'rov va javobida brauzer ko'pincha qaysi rolda?</legend>
+            <label><input type="radio" name="q2" value="a"> So'rov yuboruvchi mijoz</label>
+            <label><input type="radio" name="q2" value="b"> Database</label>
+            <label><input type="radio" name="q2" value="c"> Server operatsion tizimi</label>
+          </fieldset>
+          <fieldset><legend>3. Token bilan ishlashda to'g'ri odat qaysi?</legend>
+            <label><input type="radio" name="q3" value="a"> Uni frontend kodiga ochiq yozish</label>
+            <label><input type="radio" name="q3" value="b"> Unga cheksiz muddat berish</label>
+            <label><input type="radio" name="q3" value="c"> Minimal ruxsat va amal qilish muddati berish</label>
+          </fieldset>
+          <button type="submit" class="primary-button">Natijani ko'rish</button>
+        </form>
+        <div id="quizResult" class="quiz-result" aria-live="polite" hidden></div>
+      </section>
+      <section class="lesson-section" aria-labelledby="owasp-title">
+        <div class="section-heading">
+          <p class="eyebrow">YANGI DARSLIK</p>
+          <h2 id="owasp-title">OWASP Top 10 (2021)</h2>
+        </div>
+        <p class="intro">Web ilovalardagi eng muhim xavfsizlik xatolarini sodda metaforalar, vizual tushuntirishlar va mini testlar bilan o'rganing.</p>
+        <a class="primary-button" href="owasp/">OWASP darsligiga o'tish <span aria-hidden="true">→</span></a>
+      </section>
+      <footer>Web yo'li — tushunib, ishonch bilan yarating.</footer>
     </main>
-  </body>
+  </div>
+  <script src="script.js"></script>
+</body>
 </html>

@@ -1,0 +1,14 @@
+CERBERA SAMPLE SECURITY REPORT
+==============================
+
+This redacted illustration shows the structure of a security assessment deliverable.
+It contains no client data, exploitable details, credentials, or active findings.
+
+1. Executive summary
+2. Scope and methodology
+3. Risk rating model
+4. Findings with evidence and remediation guidance
+5. Remediation roadmap
+6. Re-test summary
+
+CERBERA reports are encrypted in transit and shared only with authorized client contacts.

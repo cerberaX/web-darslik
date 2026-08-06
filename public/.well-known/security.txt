@@ -1,0 +1,6 @@
+Contact: mailto:security@cerbera.uz
+Contact: https://cerbera.uz/en/responsible-disclosure
+Expires: 2027-08-06T00:00:00.000Z
+Preferred-Languages: en, ru, uz
+Canonical: https://cerbera.uz/.well-known/security.txt
+Policy: https://cerbera.uz/en/responsible-disclosure

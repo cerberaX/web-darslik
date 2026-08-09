@@ -1,31 +1,35 @@
-# Web yo'li
+# CerberaX Security Portfolio
 
-Web texnologiyalarini endi o'rganayotganlar uchun dependencylarsiz, bitta sahifali interaktiv o'zbek (lotin) darslik. Unda browser, URL/DNS, HTTP/HTTPS, frontend/backend, serverlar, PHP/database, API, tokenlar va xavfsiz ishlash tushunchalari sodda metaforalar orqali tushuntiriladi.
+A dependency-free, responsive cybersecurity portfolio built for GitHub Pages. It presents a professional, redacted case study and links to the repository's defensive learning resources.
 
-## GitHub Pages
+## Portfolio content
 
-Saytni GitHub Pages orqali yoqish uchun:
+The root site includes:
 
-1. GitHub'da repositoryning **Settings** > **Pages** bo'limini oching.
-2. **Build and deployment** ostida **Deploy from a branch** variantini tanlang.
-3. Branch sifatida **main**, papka sifatida **/(root)** ni belgilang va **Save** tugmasini bosing.
+- A professional overview, capabilities, and security working method.
+- A redacted July 2026 authorized white-box assessment case study for an accounting firm.
+- A responsible summary of authorization, high-level findings, risk impact, remediation direction, reporting, and ethics.
+- Links to the existing [OWASP Top 10 guide](owasp/) and [Detection Awareness course](detection-awareness/).
 
-Sayt manzili: <https://cerberaX.github.io/web-darslik/>
+The case study deliberately does not publish client-identifying details, technical evidence, targets, credentials, endpoints, exploitation instructions, or exact counts.
 
-## OWASP Top 10 (2021) darsligi
+## Local development
 
-[`owasp/`](owasp/) — OWASP Top 10 bo'yicha o'zbek lotin tilidagi ko'p sahifali, interaktiv va himoyaga yo'naltirilgan darslik. Har bir bobda sodda ta'rif, hayotiy metafora, alomatlar, xavfsiz arxitektura, himoya tamoyillari va brauzerda ishlaydigan mini test bor.
+No package installation or build step is required. From the repository root, serve the files with any static web server, for example:
 
-Materialda ekspluatatsiya, payload yoki zarar yetkazishga yo'naltiruvchi ko'rsatmalar berilmaydi. GitHub Pages GitHub Actions orqali deploy qilinishi uchun **Settings → Pages → Build and deployment → Source: GitHub Actions** tanlanadi.
+```sh
+python3 -m http.server 8000
+```
 
-## Detection Awareness — Blue Team darsligi
+Then open <http://localhost:8000>. The root portfolio is at `/`; the supporting learning resources are at `/owasp/` and `/detection-awareness/`.
 
-[`detection-awareness/`](detection-awareness/) — Evasion & Detection Awareness mavzusini faqat himoyaviy, nazariy va Blue Team yo'nalishida tushuntiradigan o'zbek lotin tilidagi ko'p sahifali interaktiv darslik. U antivirus/endpoint himoyasi, EDR/XDR/IDR, telemetry, log manbalari, SIEM, signal-to-noise, alert triage va incident response tushunchalarini sodda metaforalar hamda mini testlar bilan yoritadi.
+## GitHub Pages deployment
 
-Materialda evasion yoki bypass usullari, detectiondan qochish, stealth/OPSEC yo'riqnomalari, buyruqlar, payloadlar, exploitlar va hujum usullari yo'q. Amaliy resurslar faqat ruxsatli, defensive beginner lablar hamda rasmiy treninglarga havola qiladi.
+This repository includes [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which deploys the static site from the repository root whenever changes are pushed to `main`.
 
-GitHub Pages uchun repository **Settings → Pages → Build and deployment → Source: GitHub Actions** holatida bo'lishi kerak. Action bajarilgach darslik manzili: <https://cerberaX.github.io/web-darslik/detection-awareness/>
+1. Push the desired changes to the `main` branch.
+2. In GitHub, open **Settings** > **Pages**.
+3. Set **Build and deployment** > **Source** to **GitHub Actions**.
+4. Wait for the **Deploy static site to Pages** workflow to complete.
 
-## Mahalliy ko'rish
-
-`index.html` yoki `detection-awareness/index.html` faylini brauzerda oching. Hech qanday o'rnatish yoki dependency kerak emas.
+For this repository, the expected site address is <https://cerberaX.github.io/web-darslik/>. No credentials or publishing action are required from local development.
